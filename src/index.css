@@ -1,0 +1,425 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --font-sans: "Inter Variable", sans-serif;
+
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+
+/* =========================================================
+   LIGHT MODE
+========================================================= */
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+
+    --destructive: oklch(0.577 0.245 27.325);
+
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+
+    --radius: 0.625rem;
+
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+}
+
+
+/* =========================================================
+   DARK MODE VARIABLES
+========================================================= */
+
+.dark {
+    --background: oklch(0.10 0 0);
+    --foreground: oklch(0.985 0 0);
+
+    --card: oklch(0.16 0 0);
+    --card-foreground: oklch(0.985 0 0);
+
+    --popover: oklch(0.16 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.15 0 0);
+
+    --secondary: oklch(0.22 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+
+    --muted: oklch(0.22 0 0);
+    --muted-foreground: oklch(0.75 0 0);
+
+    --accent: oklch(0.22 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+
+    --destructive: oklch(0.704 0.191 22.216);
+
+    --border: oklch(0.30 0 0);
+    --input: oklch(0.30 0 0);
+    --ring: oklch(0.556 0 0);
+
+    --sidebar: oklch(0.12 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.55 0.20 264);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.20 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.30 0 0);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+
+/* =========================================================
+   BASE
+========================================================= */
+
+@layer base {
+
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply font-sans;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+
+        margin: 0;
+
+        font-family: "Poppins", sans-serif;
+
+        transition:
+            background-color 0.3s ease,
+            color 0.3s ease;
+    }
+}
+
+
+/* =========================================================
+   GLOBAL DARK MODE
+   Isse existing pages ko individually change nahi karna padega.
+========================================================= */
+
+
+/* Main backgrounds */
+
+.dark .bg-slate-100 {
+    background-color: #080d1c !important;
+}
+
+.dark .bg-slate-50 {
+    background-color: #0d1425 !important;
+}
+
+
+/* White cards */
+
+.dark .bg-white {
+    background-color: #151c2e !important;
+}
+
+
+/* Custom blue sidebar */
+
+.dark aside {
+    background-color: #0f172a !important;
+
+    border-color: #24304a !important;
+}
+
+
+/* Sidebar divider */
+
+.dark aside .border-blue-200,
+.dark aside .border-blue-300 {
+    border-color: #26334d !important;
+}
+
+
+/* Sidebar normal text */
+
+.dark aside .text-slate-900 {
+    color: #f8fafc !important;
+}
+
+.dark aside .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+
+.dark aside .text-slate-700 {
+    color: #e2e8f0 !important;
+}
+
+.dark aside .text-slate-600 {
+    color: #cbd5e1 !important;
+}
+
+.dark aside .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+
+/* Sidebar hover */
+
+.dark aside .hover\:bg-blue-100:hover {
+    background-color: #1e293b !important;
+}
+
+.dark aside .hover\:bg-blue-200:hover {
+    background-color: #26344f !important;
+}
+
+.dark aside .hover\:bg-white\/70:hover {
+    background-color: #1e293b !important;
+}
+
+
+/* Active sidebar */
+
+.dark aside .bg-blue-100 {
+    background-color: #1e3a8a !important;
+    color: #ffffff !important;
+}
+
+.dark aside .bg-white {
+    background-color: #1e3a8a !important;
+    color: #ffffff !important;
+}
+
+
+/* Main text */
+
+.dark .text-slate-900 {
+    color: #f8fafc !important;
+}
+
+.dark .text-slate-800 {
+    color: #f1f5f9 !important;
+}
+
+.dark .text-slate-700 {
+    color: #e2e8f0 !important;
+}
+
+.dark .text-slate-600 {
+    color: #cbd5e1 !important;
+}
+
+.dark .text-slate-500 {
+    color: #94a3b8 !important;
+}
+
+
+/* Borders */
+
+.dark .border-slate-100 {
+    border-color: #263148 !important;
+}
+
+.dark .border-slate-200 {
+    border-color: #2b3852 !important;
+}
+
+.dark .border-blue-100 {
+    border-color: #26334d !important;
+}
+
+.dark .border-blue-200 {
+    border-color: #26334d !important;
+}
+
+
+/* Search / input fields */
+
+.dark input,
+.dark textarea,
+.dark select {
+    background-color: #111827 !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #64748b !important;
+}
+
+
+/* Blue light backgrounds */
+
+.dark .bg-blue-50 {
+    background-color: #172554 !important;
+}
+
+.dark .bg-blue-50\/40 {
+    background-color: rgba(30, 64, 175, 0.20) !important;
+}
+
+
+/* Hover cards */
+
+.dark .hover\:bg-blue-50:hover {
+    background-color: #172554 !important;
+}
+
+
+/* Notification / dropdown */
+
+.dark .shadow-xl {
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+
+/* =========================================================
+   IMPORTANT:
+   Google Play / App Store buttons ke original colors
+   ko dark mode mein change nahi karna.
+========================================================= */
+
+.dark .bg-\[\#292929\] {
+    background-color: #292929 !important;
+}
+
+
+/* Keep SVG colors exactly as original */
+
+.dark svg path {
+    /* intentionally empty */
+}
+
+
+/* Red logout */
+
+.dark aside .text-red-500 {
+    color: #ff5c5c !important;
+}
+
+.dark aside .hover\:bg-red-50:hover {
+    background-color: #3b1515 !important;
+}
+
+
+/* Smooth transition */
+
+.dark *,
+body * {
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* =========================================
+   GLOBAL DARK MODE HOVER FIX
+   ========================================= */
+
+.dark .hover\:bg-slate-50:hover {
+    background-color: #172554 !important;
+}
+
+.dark .hover\:bg-slate-100:hover {
+    background-color: #1e3a8a !important;
+}
+
+.dark .hover\:bg-white:hover {
+    background-color: #172554 !important;
+}
+
+/* Tables / notification rows */
+.dark .hover\:bg-slate-50:hover td,
+.dark .hover\:bg-slate-50:hover p,
+.dark .hover\:bg-slate-50:hover span,
+.dark .hover\:bg-slate-50:hover h1,
+.dark .hover\:bg-slate-50:hover h2,
+.dark .hover\:bg-slate-50:hover h3,
+.dark .hover\:bg-slate-50:hover h4 {
+    color: #f8fafc;
+}
